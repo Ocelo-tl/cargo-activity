@@ -27,6 +27,22 @@ Copy `ArchivoBlack-Regular.ttf` into the theme root and add to `Constants.xaml`:
 The plugin falls back to Segoe UI Black when the key is missing, so the block
 still renders without the font.
 
+## 3. Hide the original GameActivity chart
+
+The existing chart can stay under the archive or be hidden with a theme
+constant:
+
+```xml
+<sys:Boolean x:Key="CargoActivityShowChart">True</sys:Boolean>
+```
+
+```yaml
+- CargoActivityShowChart: 'Show the original GameActivity chart under the activity archive'
+```
+
+Set it to `False` to leave only the archive in the Activity tab. The constant is
+read through `DynamicResource`, so a theme reload applies it.
+
 ## 3. Result
 
 The Activity tab shows:
