@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Windows.Controls;
 using Playnite.SDK;
@@ -30,13 +30,13 @@ namespace CargoActivity
             AddCustomElementSupport(new AddCustomElementSupportArgs
             {
                 SourceName = "CargoActivity",
-                ElementList = new List<string> { "Archive" }
+                ElementList = new List<string> { "Archive", "DetailsCard" }
             });
         }
 
         public override Control GetGameViewControl(GetGameViewControlArgs args)
         {
-            if (args.Name != "Archive")
+            if (args.Name != "Archive" && args.Name != "DetailsCard")
             {
                 return null;
             }
@@ -46,6 +46,7 @@ namespace CargoActivity
                 return null;
             }
 
+            if (args.Name == "DetailsCard") { return new DetailsCardControl(this, PlayniteApi); }
             return new ActivityArchiveControl(this, PlayniteApi);
         }
 
