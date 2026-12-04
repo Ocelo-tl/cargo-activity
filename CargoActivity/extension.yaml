@@ -1,12 +1,13 @@
 ﻿Id: CargoActivity
 Name: CargoActivity
 Author: Ocelo-tl
-Version: 1.2.0
+Version: 1.2.1
 Module: CargoActivity.dll
 Type: GenericPlugin
 Icon: icon.png
 Links:
   - Name: GitHub
     Url: https://github.com/Ocelo-tl/cargo-activity
+
 
 

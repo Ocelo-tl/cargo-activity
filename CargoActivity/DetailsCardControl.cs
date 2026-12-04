@@ -153,12 +153,12 @@ namespace CargoActivity
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
-            grid.Children.Add(Label("ARCHIVE SYSTEM v4.09", 6, dimBrush));
-            var collection = Label("COLLECTION #" + number, 6, textBrush);
+            grid.Children.Add(Label("ARCHIVE SYSTEM v4.09", 7, dimBrush));
+            var collection = Label("COLLECTION #" + number, 7, textBrush);
             collection.HorizontalAlignment = HorizontalAlignment.Center;
             Grid.SetColumn(collection, 1);
             grid.Children.Add(collection);
-            var vol = Label("VOL.04_SPEC_CLASSIF", 6, dimBrush);
+            var vol = Label("VOL.04_SPEC_CLASSIF", 7, dimBrush);
             Grid.SetColumn(vol, 2);
             grid.Children.Add(vol);
 
@@ -173,18 +173,28 @@ namespace CargoActivity
 
         private FrameworkElement BuildTitle(Game game)
         {
+            var title = new TextBlock
+            {
+                Text = game != null ? game.Name : "--",
+                FontFamily = displayFont,
+                FontSize = 38,
+                Foreground = textBrush,
+                TextWrapping = TextWrapping.NoWrap
+            };
+
+            var viewbox = new Viewbox
+            {
+                Stretch = Stretch.Uniform,
+                StretchDirection = StretchDirection.DownOnly,
+                MaxHeight = 72,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                Child = title
+            };
+
             return new Border
             {
                 Padding = new Thickness(6, 6, 6, 2),
-                Child = new TextBlock
-                {
-                    Text = game != null ? game.Name : "--",
-                    FontFamily = displayFont,
-                    FontSize = 34,
-                    Foreground = textBrush,
-                    TextWrapping = TextWrapping.Wrap,
-                    MaxHeight = 110
-                }
+                Child = viewbox
             };
         }
 
@@ -195,7 +205,7 @@ namespace CargoActivity
             {
                 Text = code,
                 FontFamily = displayFont,
-                FontSize = 21,
+                FontSize = 26,
                 Foreground = Brushes.Black,
                 TextAlignment = TextAlignment.Right
             });
@@ -203,7 +213,7 @@ namespace CargoActivity
             {
                 Text = "DATA_FILE // GAME_ARCHIVE_ID",
                 FontFamily = monoFont,
-                FontSize = 6,
+                FontSize = 7,
                 Foreground = new SolidColorBrush(Color.FromArgb(0xCC, 0, 0, 0))
             });
 
@@ -248,12 +258,12 @@ namespace CargoActivity
         private FrameworkElement Field(string label, string value, int column)
         {
             var panel = new StackPanel();
-            panel.Children.Add(Label(label, 7, dimBrush));
+            panel.Children.Add(Label(label, 8, dimBrush));
             panel.Children.Add(new TextBlock
             {
                 Text = string.IsNullOrWhiteSpace(value) ? "--" : value,
                 FontFamily = displayFont,
-                FontSize = 13,
+                FontSize = 17,
                 Foreground = textBrush,
                 TextWrapping = TextWrapping.Wrap,
                 Margin = new Thickness(0, 1, 0, 2)
@@ -267,12 +277,12 @@ namespace CargoActivity
         private FrameworkElement BuildCategory(Game game)
         {
             var panel = new StackPanel { Margin = new Thickness(6, 2, 6, 0) };
-            panel.Children.Add(Label("CATEGORY", 7, dimBrush));
+            panel.Children.Add(Label("CATEGORY", 8, dimBrush));
             panel.Children.Add(new TextBlock
             {
                 Text = Names(game != null ? game.Genres : null),
                 FontFamily = displayFont,
-                FontSize = 13,
+                FontSize = 17,
                 Foreground = textBrush,
                 TextWrapping = TextWrapping.Wrap,
                 Margin = new Thickness(0, 1, 0, 3)
@@ -284,15 +294,15 @@ namespace CargoActivity
         private FrameworkElement BuildInstall(Game game)
         {
             var stack = new StackPanel { Margin = new Thickness(6, 6, 6, 0) };
-            stack.Children.Add(Box("INSTALL_SIZE", InstallSize(game), 17, accentBrush, true));
-            stack.Children.Add(Box("DIRECTORY", game != null && !string.IsNullOrWhiteSpace(game.InstallDirectory) ? game.InstallDirectory : "--", 8, textBrush, false));
+            stack.Children.Add(Box("INSTALL_SIZE", InstallSize(game), 22, accentBrush, true));
+            stack.Children.Add(Box("DIRECTORY", game != null && !string.IsNullOrWhiteSpace(game.InstallDirectory) ? game.InstallDirectory : "--", 9, textBrush, false));
             return stack;
         }
 
         private FrameworkElement Box(string label, string value, double size, Brush brush, bool brackets)
         {
             var panel = new StackPanel();
-            panel.Children.Add(Label(label, 7, dimBrush));
+            panel.Children.Add(Label(label, 8, dimBrush));
             panel.Children.Add(new TextBlock
             {
                 Text = brackets ? "[ " + value + " ]" : value,
@@ -328,13 +338,13 @@ namespace CargoActivity
             grid.Children.Add(age);
 
             var score = new StackPanel { Margin = new Thickness(6, 6, 0, 0) };
-            score.Children.Add(Label("COM_SCORE", 7, dimBrush));
+            score.Children.Add(Label("COM_SCORE", 8, dimBrush));
             var scoreRow = new StackPanel { Orientation = Orientation.Horizontal };
             scoreRow.Children.Add(new TextBlock
             {
                 Text = game != null && game.CommunityScore.HasValue ? game.CommunityScore.Value.ToString(CultureInfo.InvariantCulture) : "--",
                 FontFamily = displayFont,
-                FontSize = 15,
+                FontSize = 18,
                 Foreground = textBrush,
                 Margin = new Thickness(0, 0, 5, 0)
             });
@@ -342,7 +352,7 @@ namespace CargoActivity
             {
                 Text = Stars(game != null ? game.CommunityScore : null),
                 FontFamily = displayFont,
-                FontSize = 12,
+                FontSize = 15,
                 Foreground = accentBrush,
                 VerticalAlignment = VerticalAlignment.Center
             });
@@ -366,7 +376,7 @@ namespace CargoActivity
             {
                 Text = "ARC_SYS_" + number + "_" + code,
                 FontFamily = displayFont,
-                FontSize = 15,
+                FontSize = 18,
                 Foreground = textBrush,
                 Margin = new Thickness(6, 0, 6, 3)
             });
@@ -377,7 +387,7 @@ namespace CargoActivity
             {
                 Text = "CLASSIFICATION // PUBLIC_DATA_012",
                 FontFamily = monoFont,
-                FontSize = 6,
+                FontSize = 7,
                 Foreground = dimBrush,
                 Margin = new Thickness(6, 3, 6, 6)
             });
